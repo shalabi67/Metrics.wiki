@@ -3,3 +3,5 @@
 [Solution Architecture](https://github.com/shalabi67/Metrics/wiki/solution)
 <br />
 [Requirements](https://github.com/shalabi67/Metrics/wiki/requirements) 
+<br />
+[Testing](https://github.com/shalabi67/Metrics/wiki/testing)
