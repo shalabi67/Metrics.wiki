@@ -25,7 +25,7 @@ Even though it is not expected that Kafka topics will not be available, or down,
 Kafka consumer will consume metrics from Kafka Metrics topic and write these metrics to postgres database.
 
 #### Postgres database not responding
-if for any reason while writing to postgres database the rite operation fail, then consumer system will write the consumed metric to a retry Kafka topic called **MetricsRetry**.
+if for any reason while writing to postgres database the write operation fail, then consumer system will write the consumed metric to a retry Kafka topic called **MetricsRetry**.
 
 ### Consume from Kafka MetricsRetry topic
 Consumer system will consume messages from Kafka MetricsRetry topic and write them to postgres database.
