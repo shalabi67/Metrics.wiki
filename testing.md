@@ -9,6 +9,12 @@ Initializing system under test is done through a set of factories which create a
 Mocking is used to mock Kafka systems and Postgres.
 
 ## Design
+### Metrics Add Test
+![Metrics Add Test](https://user-images.githubusercontent.com/16915245/69666421-83261b80-108c-11ea-9418-19a26e7a6370.png)
+
 ![Add Metrics Testing](https://user-images.githubusercontent.com/16915245/69665669-24ac6d80-108b-11ea-94dc-9dfe4ce2e438.png)
+
+### Metrics Consume Test
+![MetricsConsumingTest](https://user-images.githubusercontent.com/16915245/69666890-4c9cd080-108d-11ea-93dd-846043a81807.png)
 
 ![Consume Metrics Testing](https://user-images.githubusercontent.com/16915245/69666095-f9764e00-108b-11ea-9401-94ec16364560.png)
