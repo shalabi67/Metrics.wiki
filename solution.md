@@ -16,4 +16,10 @@ Even though system is not required to process records in the order as it receive
 The solution will consist of the following systems: metrics system, metrics consumer system, and metrics retry system.
 
 ### Metrics System
-This system will provide a rest point where it receive metrics then produce them to a Kafka topic
+This system will provide a rest point where it receive metrics then produce them to a metrics Kafka topic or metrics retry topic if the metrics Kafka topic is down or not responding.
+![Metrics System](https://user-images.githubusercontent.com/16915245/69658133-e9567280-107b-11ea-81b3-f97a6a941343.png)
+
+### Metrics Consumer System
+This system will consume messages from metrics topic and write them to postgres database.
+![Metrics Consumer System](https://user-images.githubusercontent.com/16915245/69658529-a648cf00-107c-11ea-8a32-fc0a850d86c5.png)
+
