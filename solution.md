@@ -6,7 +6,7 @@ This document provide a solution architecture to the system define in [Requireme
 ### Data lose is acceptable
 since that data will be in a range of 500ms per machine and that data is not critical for the solution, it is acceptable if some records got lost.
 
-### high traffic system
+### High traffic system
 since this will be related to machine metrics, it is expected that this system will have high traffic.
 
 ### Consuming order
@@ -14,6 +14,13 @@ Even though system is not required to process records in the order as it receive
 
 ## Architecture
 The solution will consist of the following systems: metrics system, metrics consumer system, and metrics retry system.
+
+### Challenges
+#### Scalability
+Even requirements did not mention any thing about that, but this is an important topic to discuss. I will not talk about the scalability of postgres or Kafka, but I will concentrate about the solution scalabiliy. Since the system is divide to three independent subsystems, every one of them can scale by it itself. The consumer system can scale by the number of kafka partitions related to their topic. on the other hand these consumers are async on nature and they are not like any other single threaded consumers, which mean they can handle multiple message processing.
+
+#### Data loss
+Kafka consumers have the possible of suffering from data loss on high traffic system. This is due to have full buffers due to slow message processing. Because consumers in 
 
 ### Solution Components
 #### Metrics System
