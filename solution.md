@@ -17,10 +17,11 @@ The solution will consist of the following systems: metrics system, metrics cons
 
 ### Challenges
 #### Scalability
-Even requirements did not mention any thing about that, but this is an important topic to discuss. I will not talk about the scalability of postgres or Kafka, but I will concentrate about the solution scalabiliy. Since the system is divide to three independent subsystems, every one of them can scale by it itself. The consumer system can scale by the number of kafka partitions related to their topic. on the other hand these consumers are async on nature and they are not like any other single threaded consumers, which mean they can handle multiple message processing.
+Even requirements did not mention any thing about that, but this is an important topic to discuss. I will not talk about the scalability of postgres or Kafka, but I will concentrate about the solution scalabiliy. Since the system is divide to three independent subsystems, every one of them can scale by it itself. The consumer system can scale by the number of Kafka partitions related to their topic. on the other hand these consumers are asynchronous on nature and they are not like any other single threaded consumers, which mean they can handle multiple message processing.
 
 #### Data loss
-Kafka consumers have the possible of suffering from data loss on high traffic system. This is due to have full buffers due to slow message processing. Because consumers in 
+Kafka consumers have the possible of suffering from data loss on high traffic system. This is due to have full buffers due to slow message processing. Because consumers processing is fast due to there async implementation this case will be limited. 
+On the other hand, if any of the consumer failed while processing some messages these messages are expected to be lost.
 
 ### Solution Components
 #### Metrics System
