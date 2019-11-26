@@ -20,9 +20,21 @@ The solution will consist of the following systems: metrics system, metrics cons
 This system will provide a rest point where it receive metrics then produce them to a metrics Kafka topic or metrics retry topic if the metrics Kafka topic is down or not responding.
 ![Metrics System](https://user-images.githubusercontent.com/16915245/69658133-e9567280-107b-11ea-81b3-f97a6a941343.png)
 
+![Metrics System class diagram](https://user-images.githubusercontent.com/16915245/69661778-499ce280-1083-11ea-9174-b7894720524d.png)
+
+![Metrics System Sequence Diagram](https://user-images.githubusercontent.com/16915245/69661836-6802de00-1083-11ea-85b6-dda315965f47.png)
+
+
+
+
 #### Metrics Consumer System
 This system will consume messages from metrics topic and write them to postgres database.
 ![Metrics Consumer System](https://user-images.githubusercontent.com/16915245/69658529-a648cf00-107c-11ea-8a32-fc0a850d86c5.png)
+
+
+![Metrics Consumer class diagram](https://user-images.githubusercontent.com/16915245/69662382-90d7a300-1084-11ea-93d7-c6a94ec000a8.png)
+
+![Metrics Consumer System Sequence Diagram](https://user-images.githubusercontent.com/16915245/69662430-a51ba000-1084-11ea-837b-e8236293ac84.png)
 
 #### Metrics Retry System
 This system will consume messages from metrics retry topic and write them to postgress database.
